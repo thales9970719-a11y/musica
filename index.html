@@ -23,7 +23,7 @@
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            transition: background-image 1.5s ease-in-out;
+            transition: background-image 2s ease-in-out;
         }
 
         /* Camada escura suave para garantir leitura */
@@ -84,13 +84,11 @@
             animation: floatEffect 6s ease-in-out infinite;
         }
 
-        /* Animação sutil de flutuação */
         @keyframes floatEffect {
             0%, 100% { transform: translate(-50%, 0px); }
             50% { transform: translate(-50%, -6px); }
         }
 
-        /* Estilização do player de áudio nativo */
         audio {
             flex: 1;
             height: 36px;
@@ -98,7 +96,6 @@
             border-radius: 20px;
         }
 
-        /* Botão para trocar o fundo */
         .btn-bg {
             background: rgba(255, 255, 255, 0.15);
             color: #ffffff;
@@ -112,72 +109,4 @@
         }
 
         .btn-bg:hover {
-            background: rgba(255, 255, 255, 0.3);
-        }
-
-        /* Ajuste para telas pequenas (celulares) */
-        @media (max-width: 520px) {
-            .floating-player {
-                flex-direction: column;
-                border-radius: 24px;
-                padding: 16px;
-                bottom: 20px;
-            }
-            audio {
-                width: 100%;
-            }
-            .btn-bg {
-                width: 100%;
-            }
-            .center-message h1 {
-                font-size: 2rem;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <div class="overlay"></div>
-
-    <div class="center-message">
-        <h1>Respire Fundo</h1>
-        <p>Encontre sua paz interior com os sons da natureza.</p>
-    </div>
-
-    <!-- Controle de áudio flutuante -->
-    <div class="floating-player">
-        <audio id="meditation-audio" controls loop>
-            <source src="música-para-relaxar.mp3" type="audio/mpeg">
-            Seu navegador não suporta o elemento de áudio.
-        </audio>
-
-        <button class="btn-bg" onclick="mudarPaisagem()">Trocar Paisagem</button>
-    </div>
-
-    <script>
-        const paisagens = [
-            'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80', // Vale e montanhas
-            'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1920&q=80', // Floresta com raios de sol
-            'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80', // Praia calma
-            'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1920&q=80', // Montanhas com neblina
-            'https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1920&q=80', // Cachoeira na floresta
-            'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=80'  // Lago sereno ao entardecer
-        ];
-
-        let indiceAtual = -1;
-
-        function mudarPaisagem() {
-            let novoIndice;
-            do {
-                novoIndice = Math.floor(Math.random() * paisagens.length);
-            } while (novoIndice === indiceAtual && paisagens.length > 1);
-
-            indiceAtual = novoIndice;
-            document.body.style.backgroundImage = `url('${paisagens[indiceAtual]}')`;
-        }
-
-        window.onload = mudarPaisagem;
-    </script>
-
-</body>
-</html>
+            background: rgba(255, 255, 255, 0
